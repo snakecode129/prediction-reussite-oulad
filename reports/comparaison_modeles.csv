@@ -1,0 +1,4 @@
+Modèle,Accuracy,Précision,Rappel,F1,Rappel échec,AUC
+Régression logistique,0.779,0.732,0.838,0.781,0.726,0.865
+Random Forest,0.796,0.744,0.868,0.801,0.732,0.877
+Gradient Boosting,0.798,0.748,0.861,0.801,0.741,0.881

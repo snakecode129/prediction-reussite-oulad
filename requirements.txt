@@ -1,0 +1,8 @@
+pandas<3
+numpy
+matplotlib
+seaborn
+scikit-learn
+pyarrow
+jupyter
+pyspark

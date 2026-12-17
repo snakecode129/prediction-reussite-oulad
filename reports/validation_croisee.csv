@@ -1,0 +1,4 @@
+Modèle,Accuracy moy.,Accuracy écart-type,F1 moy.,F1 écart-type
+Régression logistique,0.769,0.005,0.773,0.005
+Random Forest,0.793,0.006,0.798,0.006
+Gradient Boosting,0.794,0.006,0.798,0.005
