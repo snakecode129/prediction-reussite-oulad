@@ -1,12 +1,13 @@
-@'
 # Prédiction de la réussite des étudiants (OULAD) : Big Data et Machine Learning
 
 Système d'alerte précoce qui prédit si un étudiant va réussir (Pass ou Distinction) ou échouer (Fail ou Withdrawn), à partir de son profil et de son activité des 30 à 60 premiers jours.
 
+Réalisé par Nesrine Gammoudi et Hechem Boujneh (ESEN, 3e année BI).
+
 ## Données
 
 [Open University Learning Analytics Dataset (OULAD)](https://analyse.kmi.open.ac.uk/open_dataset) : 32 593 inscriptions, 22 sessions de cours, 10 655 280 lignes de clics (`studentVle.csv`).
-Les données ne sont pas incluses dans ce dépôt (taille). Télécharge les 7 CSV et place-les dans `data/raw/`.
+Les données ne sont pas incluses dans ce dépôt (taille). Téléchargez les 7 CSV et placez-les dans `data/raw/`.
 
 Référence : Kuzilek, Hlosta, Zdrahal (2017), *Open University Learning Analytics dataset*, Scientific Data 4, 170171. Licence CC BY 4.0.
 
@@ -16,14 +17,14 @@ Référence : Kuzilek, Hlosta, Zdrahal (2017), *Open University Learning Analyti
 2. **Big Data (PySpark)** : lecture et agrégation de `studentVle.csv` en une ligne par inscription, puis jointure de toutes les tables (table finale de 32 593 lignes).
 3. **Analyse exploratoire** : engagement, profil, modules, corrélations.
 4. **Machine Learning** : régression logistique (référence), Random Forest, Gradient Boosting. Découpage 80 % / 20 % stratifié.
-5. **Évaluation** : accuracy, précision, rappel, F1, AUC, validation croisée à 5 découpages, choix du seuil de décision.
-6. **Dashboard** : prédictions par étudiant (`predictions_etudiants.csv`) et visualisation.
+5. **Évaluation** : exactitude, précision, rappel, F1, AUC, validation croisée à 5 découpages, choix du seuil de décision.
+6. **Tableau de bord** : prédictions par étudiant et visualisation.
 
 **Prévention du data leakage** : `date_unregistration` et les variables calculées sur toute la durée du cours sont exclues. Seules des variables précoces sont utilisées (clics des 30 premiers jours, évaluations des 60 premiers jours).
 
 ## Résultats (jeu test : 6 519 étudiants)
 
-| Modèle | Accuracy | F1 | Rappel échec | AUC |
+| Modèle | Exactitude | F1 | Rappel échec | AUC |
 |---|---|---|---|---|
 | Régression logistique | 0,779 | 0,781 | 0,726 | 0,865 |
 | Random Forest | 0,796 | 0,801 | 0,732 | 0,877 |
@@ -66,5 +67,13 @@ python src/07b_seuil.py
 python src/07c_export.py
 python src/08a_dashboard.py
 ```
+
+## Structure
+
+```
+src/        scripts Python et PySpark
+reports/    graphiques et tableaux de résultats
+data/       (non publié) raw, clean, processed
+models/     (non publié) modèles entraînés
 
 ## Structure
